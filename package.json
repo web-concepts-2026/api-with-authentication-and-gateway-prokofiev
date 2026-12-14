@@ -1,0 +1,26 @@
+{
+  "name": "api-with-authentication-and-gateway-prokofiev",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node --env-file=.env index.js",
+    "dev": "node --watch --env-file=.env index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/web-concepts-2026/api-with-authentication-and-gateway-prokofiev.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/web-concepts-2026/api-with-authentication-and-gateway-prokofiev/issues"
+  },
+  "homepage": "https://github.com/web-concepts-2026/api-with-authentication-and-gateway-prokofiev#readme",
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "fastify": "^5.12.9",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
