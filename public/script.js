@@ -1,4 +1,4 @@
-const API_URL = 'https://http-api-1.zavhorodnii.org/api/products';
+const API_URL = '/api/products';
 const productsE1 = document.getElementById('products');
 const statusE1 = document.getElementById('status');
 const paginationButtons = document.querySelectorAll('#pagination button');
@@ -6,6 +6,13 @@ const prevBtn = paginationButtons[0];
 const nextBtn = paginationButtons[1];
 const pageInfo = document.querySelector('#pagination .page-info');
 let currentPage = 1;
+const TOKEN_KEY = 'token';
+const loginForm = document.getElementById('login-form');
+const loginError = document.getElementById('login-error');
+const shopEl = document.getElementById('shop');
+const userBar = document.getElementById('user-bar');
+const userName = document.getElementById('user-name');
+const logoutBtn = document.getElementById('logout-btn');
 
 
 
@@ -22,7 +29,14 @@ async function loadProducts(page){
 
   try{
     const url = API_URL + '?page=' + page + '&limit=10';
-    const response = await fetch(url);
+    const response = await fetch(url, {
+      headers: { Authorization: 'Bearer ' + localStorage.getItem(TOKEN_KEY) },
+    });
+    if (response.status === 401) {
+      logout();
+      loginError.textContent = 'Session expired, please log in again';
+      return;
+    }
     if (!response.ok){
       throw new Error('HTTP error:' + response.status);
     }
@@ -145,9 +159,71 @@ nextBtn.addEventListener('click', () => {
   loadProducts(currentPage + 1);
 })
 
+function getLoginFromToken(token) {
+  try {
+    const body = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(body)).login;
+  } catch {
+    return null;
+  }
+}
 
-loadProducts(currentPage);
+function showLogin() {
+  shopEl.hidden = true;
+  userBar.hidden = true;
+  loginForm.hidden = false;
+}
 
+function showShop(token) {
+  const login = getLoginFromToken(token);
+  if (!login) {
+    logout();
+    return;
+  }
+  userName.textContent = login;
+  loginForm.hidden = true;
+  userBar.hidden = false;
+  shopEl.hidden = false;
+  loadProducts(1);
+}
+
+function logout() {
+  localStorage.removeItem(TOKEN_KEY);
+  showLogin();
+}
+
+loginForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  loginError.textContent = '';
+
+  try {
+    const response = await fetch('/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(loginForm))),
+    });
+    if (!response.ok) {
+      loginError.textContent = 'Wrong login or password';
+      return;
+    }
+    const { token } = await response.json();
+    localStorage.setItem(TOKEN_KEY, token);
+    loginForm.reset();
+    showShop(token);
+  }
+  catch {
+    loginError.textContent = 'Server is unavailable';
+  }
+});
+
+logoutBtn.addEventListener('click', logout);
+
+const savedToken = localStorage.getItem(TOKEN_KEY);
+if (savedToken) {
+  showShop(savedToken);
+} else {
+  showLogin();
+}
 
 
 

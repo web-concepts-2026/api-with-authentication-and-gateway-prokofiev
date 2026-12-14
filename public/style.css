@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -96,8 +97,11 @@ a:hover { text-decoration: underline; }
   background: var(--primary);
   border-radius: 999px;
 }
-
+/* User */
+.user-bar { display: flex; align-items: center; gap: 12px; }
+.user-name { font-weight: 600; }
 /* Main */
+
 main { flex: 1; padding: 32px 20px 48px; }
 
 .btn {
@@ -125,6 +129,26 @@ main { flex: 1; padding: 32px 20px 48px; }
 
 .status { min-height: 1.5em; margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
 .status.error { color: var(--danger); }
+
+/* Login */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 320px;
+  margin: 40px auto;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.login-form h1 { margin: 0; font-size: 1.3rem; }
+.login-form input {
+  padding: 9px 12px;
+  font: inherit;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
 
 /* Products */
 .products {

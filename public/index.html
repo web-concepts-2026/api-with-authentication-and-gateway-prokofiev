@@ -20,68 +20,34 @@
       <button type="button" class="cart-btn" id="cart-btn">
         Cart <span class="badge" id="cart-count">0</span>
       </button>
+      <div id="user-bar" class="user-bar" hidden>
+        <span id="user-name" class="user-name"></span>
+        <button type="button" class="btn btn-sm" id="logout-btn">Log out</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
 
-    <p id="status" class="status"></p>
+    <form id="login-form" class="login-form" hidden>
+      <h1>Log in</h1>
+      <input name="login" placeholder="Login" autocomplete="username" required>
+      <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit" class="btn btn-primary">Log in</button>
+      <p id="login-error" class="status error"></p>
+    </form>
 
-    <!-- Example markup for one product. Replace these static cards with ones rendered from the API. -->
-    <section id="products" class="products">
-      <article class="product featured">
-        <div class="product-image">
-          <span class="tag">Featured</span>
-          <span class="tag tag-sale">-8%</span>
-        </div>
-        <div class="product-body">
-          <h2 class="product-title">TechPro Laptop Pro</h2>
-          <p class="product-desc">High-performance laptop with 16GB RAM and 512GB SSD</p>
-          <p class="product-meta">★ 4.6 (128) · In stock: 25</p>
-          <div class="product-footer">
-            <p class="price">
-              <span class="old-price">$1,299.99</span>
-              <span class="sale">$1,199.99</span>
-            </p>
-            <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
-          </div>
-        </div>
-      </article>
+    <div id="shop" hidden>
+      <p id="status" class="status"></p>
 
-      <article class="product">
-        <div class="product-image"></div>
-        <div class="product-body">
-          <h2 class="product-title">SmartLife Smartphone X</h2>
-          <p class="product-desc">5G smartphone with 128GB storage and triple camera</p>
-          <p class="product-meta">★ 4.4 (89) · In stock: 50</p>
-          <div class="product-footer">
-            <p class="price">$899.99</p>
-            <button type="button" class="btn btn-primary btn-sm">Add to cart</button>
-          </div>
-        </div>
-      </article>
+      <section id="products" class="products"></section>
 
-      <article class="product out-of-stock">
-        <div class="product-image">
-          <span class="tag tag-muted">Sold out</span>
-        </div>
-        <div class="product-body">
-          <h2 class="product-title">Wireless Earbuds Mini</h2>
-          <p class="product-desc">Compact earbuds with 24h battery life</p>
-          <p class="product-meta">★ 4.1 (42) · Out of stock</p>
-          <div class="product-footer">
-            <p class="price">$49.99</p>
-            <button type="button" class="btn btn-primary btn-sm" disabled>Add to cart</button>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <nav class="pagination" id="pagination">
-      <button type="button" class="btn" disabled>← Prev</button>
-      <span class="page-info">Page 1 of 6</span>
-      <button type="button" class="btn">Next →</button>
-    </nav>
+      <nav class="pagination" id="pagination">
+        <button type="button" class="btn" disabled>← Prev</button>
+        <span class="page-info">Page 1 of 6</span>
+        <button type="button" class="btn">Next →</button>
+      </nav>
+    </div>
   </main>
 
   <footer class="site-footer">
